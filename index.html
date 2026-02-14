@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Будешь моей валентинкой? 💝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background-color-1: #ffafbd;
+            --background-color-2: #ffc3a0;
+            --button-color: #ff6b6b;
+            --button-hover: #ff8787;
+            --text-color: #ff4757;
+            --float-duration: 15s;
+            --float-distance: 50px;
+            --bounce-speed: 0.5s;
+            --heart-explosion-size: 1.5;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--background-color-1), var(--background-color-2));
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            margin: 20px;
+            overflow: visible !important;
+            position: relative;
+            z-index: 10;
+        }
+
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart, .bear {
+            position: absolute;
+            font-size: 2rem;
+            animation: float var(--float-duration) linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); }
+            100% { transform: translateY(-100px) translateX(var(--float-distance)); }
+        }
+
+        .cute-btn {
+            background: var(--button-color);
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 20px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .cute-btn:hover {
+            transform: scale(1.1);
+            background: var(--button-hover);
+        }
+
+        .hidden { display: none; }
+
+        .secret-answer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.2;
+            transition: opacity 0.3s;
+            transform: scale(0.7);
+            z-index: 2;
+            animation: subtle-hint 2s infinite alternate;
+            animation-delay: 5s;
+        }
+
+        .secret-answer .cute-btn {
+            font-size: 0.8rem;
+            padding: 5px 10px;
+        }
+
+        .secret-answer:hover {
+            opacity: 1;
+            animation: none;
+        }
+
+        .love-meter {
+            position: relative;
+            width: 100%;
+            margin: 20px auto;
+            overflow: visible;
+            padding: 10px 0;
+        }
+
+        .love-meter p {
+            font-size: 1.2em;
+            margin: 15px 0;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 25px;
+            background: linear-gradient(to right, #ff6b6b, #ff8787, #ffb8b8);
+            -webkit-appearance: none;
+            appearance: none;
+            outline: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .slider:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #ff4757, #ff6b6b);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(255, 71, 87, 0.3);
+            border: 3px solid white;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #ff4757, #ff6b6b);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(255, 71, 87, 0.3);
+            border: 3px solid white;
+        }
+
+        #extraLove {
+            color: #ff6b6b;
+            font-weight: bold;
+            animation: bounce 0.5s infinite alternate;
+            padding: 5px 10px;
+            border-radius: 10px;
+            background: rgba(255, 107, 107, 0.1);
+            margin-top: 5px;
+        }
+
+        #extraLove.super-love {
+            background: rgba(255, 107, 107, 0.2);
+            font-size: 1.2em;
+            padding: 8px 15px;
+        }
+
+        #loveValue {
+            font-weight: bold;
+            color: #ff4757;
+            font-size: 1.3em;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 2rem;
+            font-size: 2.5em;
+        }
+
+        h2 {
+            color: #ff8787;
+            font-size: 1.8em;
+        }
+
+        .celebration-text {
+            font-size: 2.5em;
+            color: #ff4757;
+            font-weight: bold;
+            margin: 30px 0;
+            animation: bounce var(--bounce-speed) infinite alternate;
+        }
+
+        @keyframes subtle-hint {
+            0% { opacity: 0.2; }
+            100% { opacity: 0.3; }
+        }
+
+        .music-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .music-btn {
+            background: var(--button-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .music-btn:hover {
+            transform: scale(1.05);
+            background: var(--button-hover);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements"></div>
+    
+    <div class="container">
+        <h1>Арайлым, моя любовь...</h1>
+        
+        <div id="musicControls" class="music-controls">
+            <button id="musicToggle" class="music-btn">🎵 Включить музыку</button>
+            <audio id="bgMusic" loop>
+                <source src="https://res.cloudinary.com/dncywqfpb/video/upload/v1738399057/music_qrhjvy.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        
+        <div class="question-section" id="question1">
+            <h2>Я тебе нравлюсь?</h2>
+            <button class="cute-btn" onclick="moveButton(this)">Да</button>
+            <button class="cute-btn" onclick="moveButton(this)">Нет</button>
+            <div class="secret-answer">
+                <button class="cute-btn" onclick="showNextQuestion(2)">Я не просто нравлюсь, я люблю тебя! ❤️</button>
+            </div>
+        </div>
+        
+        <div class="question-section hidden" id="question2">
+            <h2>Как сильно ты меня любишь?</h2>
+            <div class="love-meter">
+                <input type="range" min="0" max="10000" value="100" class="slider" id="loveMeter">
+                <p>
+                    <span>Вот настолько! (<span id="loveValue">100</span>%)</span>
+                    <span id="extraLove" class="hidden"></span>
+                </p>
+            </div>
+            <button class="cute-btn" onclick="showNextQuestion(3)">Далее ❤️</button>
+        </div>
+        
+        <div class="question-section hidden" id="question3">
+            <h2>Будешь моей валентинкой 14 февраля 2026? 🌹</h2>
+            <button class="cute-btn" onclick="celebrate()">Да!</button>
+            <button class="cute-btn" onclick="moveButton(this)">Нет</button>
+        </div>
+        
+        <div class="celebration hidden" id="celebration">
+            <h2>Ура! Я самый счастливый человек на свете! 🎉💝💖💝💓</h2>
+            <p class="celebration-text">Теперь приходи за своим подарком - большими тёплыми объятиями и огромным поцелуем!</p>
+            <p class="celebration-text">🎁💖🤗💝💋❤️💕</p>
+        </div>
+    </div>
+
+    <script>
+        const floatingEmojis = {
+            hearts: ['❤️', '💖', '💝', '💗', '💓'],
+            bears: ['🧸', '🐻']
+        };
+
+        function createFloatingElements() {
+            const container = document.querySelector('.floating-elements');
+            
+            floatingEmojis.hearts.forEach(heart => {
+                const div = document.createElement('div');
+                div.className = 'heart';
+                div.innerHTML = heart;
+                div.style.left = Math.random() * 100 + 'vw';
+                div.style.animationDelay = Math.random() * 5 + 's';
+                div.style.animationDuration = 10 + Math.random() * 20 + 's';
+                container.appendChild(div);
+            });
+
+            floatingEmojis.bears.forEach(bear => {
+                const div = document.createElement('div');
+                div.className = 'bear';
+                div.innerHTML = bear;
+                div.style.left = Math.random() * 100 + 'vw';
+                div.style.animationDelay = Math.random() * 5 + 's';
+                div.style.animationDuration = 10 + Math.random() * 20 + 's';
+                container.appendChild(div);
+            });
+        }
+
+        function showNextQuestion(questionNumber) {
+            document.querySelectorAll('.question-section').forEach(q => q.classList.add('hidden'));
+            document.getElementById(`question${questionNumber}`).classList.remove('hidden');
+        }
+
+        function moveButton(button) {
+            const x = Math.random() * (window.innerWidth - button.offsetWidth);
+            const y = Math.random() * (window.innerHeight - button.offsetHeight);
+            button.style.position = 'fixed';
+            button.style.left = x + 'px';
+            button.style.top = y + 'px';
+        }
+
+        const loveMeter = document.getElementById('loveMeter');
+        const loveValue = document.getElementById('loveValue');
+        const extraLove = document.getElementById('extraLove');
+
+        loveMeter.addEventListener('input', () => {
+            const value = parseInt(loveMeter.value);
+            loveValue.textContent = value;
+            
+            if (value > 100) {
+                extraLove.classList.remove('hidden');
+                const overflowPercentage = (value - 100) / 9900;
+                const extraWidth = overflowPercentage * window.innerWidth * 0.8;
+                loveMeter.style.width = `calc(100% + ${extraWidth}px)`;
+                
+                if (value >= 5000) {
+                    extraLove.classList.add('super-love');
+                    extraLove.textContent = 'ВАААУ! Ты меня так сильно любишь?? 🥰🚀💝';
+                } else if (value > 1000) {
+                    extraLove.classList.remove('super-love');
+                    extraLove.textContent = 'До бесконечности и дальше! 🚀💝';
+                } else {
+                    extraLove.classList.remove('super-love');
+                    extraLove.textContent = 'И ещё больше! 🥰';
+                }
+            } else {
+                extraLove.classList.add('hidden');
+                loveMeter.style.width = '100%';
+            }
+        });
+
+        function celebrate() {
+            document.querySelectorAll('.question-section').forEach(q => q.classList.add('hidden'));
+            document.getElementById('celebration').classList.remove('hidden');
+            
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = floatingEmojis.hearts[Math.floor(Math.random() * floatingEmojis.hearts.length)];
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = 10 + Math.random() * 20 + 's';
+                document.querySelector('.floating-elements').appendChild(heart);
+            }
+        }
+
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.5;
+
+        musicToggle.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicToggle.textContent = '🔇 Выключить музыку';
+            } else {
+                bgMusic.pause();
+                musicToggle.textContent = '🎵 Включить музыку';
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', createFloatingElements);
+    </script>
+</body>
+</html>
